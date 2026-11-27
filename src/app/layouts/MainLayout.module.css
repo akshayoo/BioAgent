@@ -1,0 +1,21 @@
+
+.AppLayout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.SideBar{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    height: 100%;
+    overflow: hidden;
+}
+
+.Main {
+    flex: 1;
+    padding: 2px;
+    height: 100%;
+    overflow: hidden;
+}
