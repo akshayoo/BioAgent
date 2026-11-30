@@ -1,0 +1,62 @@
+.suggestions {
+    width: 100%;
+    max-width: 700px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.suggestionCard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 16px;
+    text-align: left;
+    background: #202020;
+    border: 1px solid #303030;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease;
+}
+
+.suggestionCard:hover {
+    background: #252525;
+    border-color: #484848;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.cardIcon {
+    display: flex;
+    align-items: center;
+    color: #a5b4c4;
+}
+
+.suggestionCard h3 {
+    margin: 0;
+    color: #dedede;
+    font-size: 12px;
+    font-weight: 550;
+}
+
+.suggestionCard p {
+    margin: 0;
+    color: #898989;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.suggestionCard:focus-visible {
+    outline: 2px solid #829bb3;
+    outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+    .suggestions {
+        grid-template-columns: 1fr;
+    }
+}

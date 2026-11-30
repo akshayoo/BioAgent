@@ -11,11 +11,13 @@
   },
   "app": {
     "windows": [
-      {
-        "title": "bioagent",
-        "width": 800,
-        "height": 600
-      }
+        {
+            "title": "BioAgent",
+            "width": 1200,
+            "height": 800,
+            "minWidth": 1150,
+            "minHeight": 800
+          }
     ],
     "security": {
       "csp": null

@@ -1,0 +1,106 @@
+.container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #292929;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.contextBar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+}
+
+.contextBar button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #999999;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.contextBar button:hover {
+    background: #383838;
+    color: #eeeeee;
+}
+
+.contextBar .activeContext {
+    color: #eeeeee;
+}
+
+.composer {
+    min-height: 100px;
+    padding: 13px 14px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #303030;
+    border: 1px solid #414141;
+    border-radius: 15px;
+}
+
+.composer textarea {
+    width: 100%;
+    min-height: 45px;
+    resize: none;
+    outline: none;
+    border: none;
+    background: transparent;
+    color: #eeeeee;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.composer textarea::placeholder {
+    color: #777777;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.attachButton,
+.sendButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+}
+
+.attachButton {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    color: #dddddd;
+}
+
+.sendButton {
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    background: #54865b;
+    color: white;
+}
+
+.sendButton:hover {
+    background: #65986c;
+}
+
+@media (max-width: 900px) {
+    .contextBar {
+        flex-wrap: wrap;
+    }
+}

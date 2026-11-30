@@ -1,0 +1,205 @@
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+.modal {
+    width: 100%;
+    max-width: 460px;
+    background: #202020;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    color: #f5f5f5;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+.modalHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 22px 22px 18px;
+    border-bottom: 1px solid #303030;
+}
+
+.heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.iconContainer {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #393939;
+    border-radius: 9px;
+    color: #d4d4d4;
+}
+
+.heading h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.heading p {
+    margin: 5px 0 0;
+    color: #929292;
+    font-size: 12px;
+}
+
+.closeButton {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #929292;
+    cursor: pointer;
+}
+
+.closeButton:hover {
+    background: #303030;
+    color: #fff;
+}
+
+.formBody {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 22px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.formGroup label {
+    color: #dedede;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.formGroup label span {
+    color: #d58b8b;
+}
+
+.formGroup label .optional {
+    color: #777;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.formGroup input,
+.formGroup textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #3a3a3a;
+    border-radius: 7px;
+    outline: none;
+    background: #181818;
+    color: #f5f5f5;
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color 150ms ease;
+}
+
+.formGroup input {
+    height: 39px;
+}
+
+.formGroup textarea {
+    resize: vertical;
+    min-height: 85px;
+    line-height: 1.5;
+}
+
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+    color: #696969;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+    border-color: #777;
+}
+
+.modalFooter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 15px 22px;
+    border-top: 1px solid #303030;
+}
+
+.cancelButton,
+.createButton {
+    height: 34px;
+    padding: 0 15px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+.cancelButton {
+    border: 1px solid #3a3a3a;
+    background: transparent;
+    color: #d4d4d4;
+}
+
+.cancelButton:hover {
+    background: #303030;
+}
+
+.createButton {
+    border: none;
+    background: #f5f5f5;
+    color: #171717;
+}
+
+.createButton:hover:not(:disabled) {
+    background: #dedede;
+}
+
+.createButton:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.closeButton:focus-visible,
+.cancelButton:focus-visible,
+.createButton:focus-visible {
+    outline: 2px solid #8ab4f8;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .modalHeader,
+    .formBody {
+        padding: 18px;
+    }
+
+    .modalFooter {
+        padding: 14px 18px;
+    }
+}
