@@ -61,22 +61,10 @@ function ProjectsPage() {
     return (
         <div className={styles.projectsPage}>
             <div className={styles.projectsContainer}>
-                <ProjectsHeader
-                    onSearch={setSearchQuery}
-                    onCreate={() => setIsCreateModalOpen(true)}
-                />
-
-                <ProjectList
-                    projects={filteredProjects}
-                    onTogglePin={handleTogglePin}
-                />
+                <ProjectsHeader onSearch={setSearchQuery} onCreate={() => setIsCreateModalOpen(true)}/>
+                <ProjectList projects={filteredProjects} onTogglePin={handleTogglePin}/>
             </div>
-
-            <CreateProjectModal
-                isOpen={isCreateModalOpen}
-                onClose={() => setIsCreateModalOpen(false)}
-                onCreate={handleCreateProject}
-            />
+            <CreateProjectModal isOpen={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)} onCreate={handleCreateProject}/>
         </div>
     );
 }
