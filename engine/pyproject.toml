@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "AI-powered bioinformatics agent engine"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "path>=17.1.1",
+    "pydantic>=2.14.4",
+]
 
 [project.scripts]
 bioagent = "bioagent_agent:main"
