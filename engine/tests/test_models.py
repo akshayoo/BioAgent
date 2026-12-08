@@ -1,4 +1,6 @@
+import json
 import unittest
+from src.bioagent_agent.models.tools import tool_call
 from src.bioagent_agent.models.tools.tool_output import ToolOutput
 from src.bioagent_agent.models.enums import AgentStatus, ToolStatus
 from src.bioagent_agent.models.agent_response import AgentResponse
@@ -129,6 +131,39 @@ class TestModels(unittest.TestCase):
         self.assertEqual(response.tool_calls[0].output.metrics["files_completed"], 12)
         self.assertEqual(response.tool_calls[1].output.metrics["files_completed"], 14)
 
+    
+    def test_agent_response_serialization(self):
+
+        response = AgentResponse(
+            status=AgentStatus.COMPLETED,
+            message="Agent Response is completed"
+        )
+
+        valid_json = response.model_dump_json()
+
+        self.assertIsInstance(valid_json, str)
+
+        parsed_json = json.loads(valid_json)
+
+        self.assertEqual(parsed_json["status"], "completed")
+        self.assertEqual(parsed_json["message"], "Agent Response is completed")
+
+
+    def test_agent_response_deserialization(self):
+
+        json_string = {
+            "status" : "completed",
+            "message" : "Agent response completed",
+            "tool_calls" : [] 
+        }
+
+        json_string = json.dumps(json_string)
+
+        json_deserialize = AgentResponse.model_validate_json(json_string)
+
+        self.assertEqual(json_deserialize.status, AgentStatus.COMPLETED)
+        self.assertEqual(json_deserialize.message,  "Agent response completed")
+        self.assertEqual(json_deserialize.tool_calls, [])
 
 
 if __name__ == "__main__":
