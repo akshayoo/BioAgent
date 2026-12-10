@@ -2,8 +2,8 @@ from bioagent_agent.providers.config import ModelConfig
 from bioagent_agent.providers.enum import Providers
 from bioagent_agent.providers.factory import create_chat_model
 import unittest
-from unittest.mock import MagicMock
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
+from pydantic import ValidationError
 
 
 class TestModelFactory(unittest.TestCase):
@@ -60,6 +60,37 @@ class TestModelFactory(unittest.TestCase):
             timeout=60.0,
             max_retries=2
         )
+
+    def test_invalid_provider(self):
+
+        with self.assertRaises(ValidationError):
+            ModelConfig(
+                providers="unsupported",
+                model="some-model"
+            )
+
+
+    def test_empty_model_name(self):
+
+        with self.assertRaises(ValidationError):
+            ModelConfig(
+                providers=Providers.OPENROUTER,
+                model=""
+            )
+
+    def test_provider_initialization_failure(self):
+
+        model_select = ModelConfig(
+            providers=Providers.OPENROUTER,
+            model="meta/muse-ember-1.1:free",
+        )
+
+        with patch("langchain_openrouter.ChatOpenRouter") as np:
+            np.side_effect = RuntimeError("Model factory returned an error")
+
+            with self.assertRaises(RuntimeError):
+                create_chat_model(model_select)
+
 
 
 if __name__ == "__main__":
