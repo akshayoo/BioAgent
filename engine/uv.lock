@@ -223,6 +223,7 @@ dependencies = [
     { name = "langchain-openai" },
     { name = "langchain-openrouter" },
     { name = "langchain-together" },
+    { name = "langgraph" },
     { name = "pydantic" },
     { name = "python-dotenv" },
 ]
@@ -245,6 +246,7 @@ requires-dist = [
     { name = "langchain-openai", specifier = ">=1.8.8" },
     { name = "langchain-openrouter", specifier = ">=0.3.0" },
     { name = "langchain-together", specifier = ">=0.4.0" },
+    { name = "langgraph", specifier = ">=1.2.25" },
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
 ]
