@@ -1,24 +1,42 @@
-from bioagent_agent.core.state import AgentState
-from bioagent_agent.models.enums import AgentStatus
-from langgraph.graph import StateGraph, START, END
+import os
+from dotenv import load_dotenv
+from bioagent_agent.providers.config import ModelConfig
+from bioagent_agent.providers.enum import Providers
+from bioagent_agent.providers.factory import create_chat_model
 
 
-def validate_request(state: AgentState) -> dict:
-    if not state["user_query"].strip():
-        return {
-            "status": AgentStatus.FAILED,
-            "error": "User query cannot be empty",
-            "messages": ["Request validation failed"]
-        }
+def agent_inference():
 
-    return {
-        "status": AgentStatus.VALIDATING,
-        "error": None,
-        "messages": ["Request validated successfully"]
-    }
+    load_dotenv()
 
-def route_after_validation(state: AgentState) -> str:
-    if state["status"] == AgentStatus.COMPLETED:
-        return "valid"
+    api_key = os.getenv("OPENROUTER_API_KEY")
 
-    return "invalid"
+    if not api_key:
+        raise ValueError("OPENROUTER_API_KEY is not configured")
+
+    model_config = ModelConfig(
+        providers=Providers.OPENROUTER,
+        model="nvidia/nemotron-3-ultra-550b-a55b:free",
+        provider_options={"api_key": api_key}
+    )
+
+    model = create_chat_model(model_config)
+
+    while True:
+        query = input("User: ").strip()
+
+        if not query:
+            print("Ask something")
+            continue
+
+        if query.lower() == "exit":
+            print("Ending conversation.")
+            break
+
+        response = model.invoke(query)
+
+        print(f"Agent: {response.content}")
+
+
+if __name__ == "__main__":
+    agent_inference()
